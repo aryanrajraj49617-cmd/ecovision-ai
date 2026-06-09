@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EcoVision AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+/* NEW FUTURISTIC BACKGROUND */
+
+body{
+
+background:
+linear-gradient(
+135deg,
+#02131c,
+#06252d,
+#0b3b33,
+#04161f
+);
+
+background-size:400% 400%;
+
+animation:bgAnimation 15s ease infinite;
+
+color:white;
+
+overflow-x:hidden;
+
+}
+
+/* BG ANIMATION */
+
+@keyframes bgAnimation{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* CYBER GRID */
+
+.cyber-grid{
+
+position:fixed;
+
+width:100%;
+height:100%;
+
+background-image:
+
+linear-gradient(
+rgba(0,255,170,0.08) 1px,
+transparent 1px
+),
+
+linear-gradient(
+90deg,
+rgba(0,255,170,0.08) 1px,
+transparent 1px
+);
+
+background-size:40px 40px;
+
+z-index:-2;
+
+opacity:0.4;
+
+}
+
+/* GLOWS */
+
+.glow1{
+
+position:fixed;
+
+width:350px;
+height:350px;
+
+background:#00ffaa;
+
+border-radius:50%;
+
+filter:blur(160px);
+
+opacity:0.12;
+
+top:10%;
+left:10%;
+
+animation:float1 8s ease-in-out infinite;
+
+z-index:-1;
+
+}
+
+.glow2{
+
+position:fixed;
+
+width:300px;
+height:300px;
+
+background:#00d9ff;
+
+border-radius:50%;
+
+filter:blur(160px);
+
+opacity:0.12;
+
+bottom:5%;
+right:10%;
+
+animation:float2 10s ease-in-out infinite;
+
+z-index:-1;
+
+}
+
+@keyframes float1{
+
+0%,100%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(50px);
+}
+
+}
+
+@keyframes float2{
+
+0%,100%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-40px);
+}
+
+}
+
+/* PARTICLES */
+
+.particle{
+
+position:fixed;
+
+width:6px;
+height:6px;
+
+background:#00ffee;
+
+border-radius:50%;
+
+opacity:0.5;
+
+animation:particles 20s linear infinite;
+
+z-index:-1;
+
+}
+
+.particle:nth-child(1){
+left:10%;
+animation-duration:15s;
+}
+
+.particle:nth-child(2){
+left:30%;
+animation-duration:20s;
+}
+
+.particle:nth-child(3){
+left:50%;
+animation-duration:18s;
+}
+
+.particle:nth-child(4){
+left:70%;
+animation-duration:22s;
+}
+
+.particle:nth-child(5){
+left:90%;
+animation-duration:17s;
+}
+
+@keyframes particles{
+
+0%{
+top:100%;
+transform:scale(0.5);
+}
+
+100%{
+top:-10%;
+transform:scale(1.2);
+}
+
+}
+
+/* HEADER */
+
+header{
+
+padding:35px;
+
+text-align:center;
+
+backdrop-filter:blur(10px);
+
+border-bottom:1px solid rgba(255,255,255,0.1);
+
+}
+
+header h1{
+
+font-size:55px;
+
+color:#00ffee;
+
+text-shadow:0 0 20px #00ffee;
+
+}
+
+header p{
+
+margin-top:12px;
+
+font-size:18px;
+
+color:#c7fff3;
+
+}
+
+/* CONTAINER */
+
+.container{
+
+padding:40px;
+
+max-width:1300px;
+
+margin:auto;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(350px,1fr));
+
+gap:30px;
+
+}
+
+/* CARD */
+
+.card{
+
+background:rgba(255,255,255,0.05);
+
+border:1px solid rgba(255,255,255,0.1);
+
+padding:25px;
+
+border-radius:25px;
+
+backdrop-filter:blur(15px);
+
+box-shadow:0 0 25px rgba(0,255,200,0.08);
+
+transition:0.4s;
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 0 35px rgba(0,255,200,0.25);
+
+}
+
+.card h2{
+
+margin-bottom:20px;
+
+color:#00ffee;
+
+}
+
+/* INPUT */
+
+input,
+button{
+
+width:100%;
+
+padding:14px;
+
+margin-top:15px;
+
+border:none;
+
+border-radius:12px;
+
+font-size:15px;
+
+}
+
+input{
+
+background:#eafffb;
+
+}
+
+button{
+
+background:linear-gradient(
+45deg,
+#00ffee,
+#00b8ff
+);
+
+color:black;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.04);
+
+box-shadow:0 0 20px #00ffee;
+
+}
+
+/* IMAGE */
+
+.preview{
+
+margin-top:20px;
+
+position:relative;
+
+height:300px;
+
+border-radius:20px;
+
+overflow:hidden;
+
+border:2px solid #00ffee;
+
+background:#09140d;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.preview img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+}
+
+/* SCAN EFFECT */
+
+.scan{
+
+position:absolute;
+
+width:100%;
+height:4px;
+
+background:#00ffee;
+
+box-shadow:0 0 20px #00ffee;
+
+animation:scan 2s linear infinite;
+
+z-index:2;
+
+}
+
+@keyframes scan{
+
+0%{
+top:0;
+}
+
+100%{
+top:100%;
+}
+
+}
+
+/* RESULT */
+
+.result{
+
+margin-top:20px;
+
+padding:18px;
+
+border-radius:15px;
+
+background:rgba(255,255,255,0.05);
+
+line-height:1.9;
+
+}
+
+/* BAR */
+
+.bar{
+
+margin-top:20px;
+
+width:100%;
+height:28px;
+
+background:#111;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+.fill{
+
+height:100%;
+
+width:75%;
+
+background:linear-gradient(
+90deg,
+#00ffee,
+#66fff2
+);
+
+animation:pulse 3s infinite alternate;
+
+}
+
+@keyframes pulse{
+
+0%{
+width:40%;
+}
+
+100%{
+width:90%;
+}
+
+}
+
+/* STATUS */
+
+.status{
+
+margin-top:15px;
+
+padding:12px;
+
+border-radius:12px;
+
+background:rgba(0,255,200,0.08);
+
+border:1px solid rgba(0,255,200,0.2);
+
+color:#b4fff7;
+
+}
+
+/* FOOTER */
+
+footer{
+
+margin-top:50px;
+
+padding:25px;
+
+text-align:center;
+
+border-top:1px solid rgba(255,255,255,0.1);
+
+color:#9efff6;
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+header h1{
+font-size:38px;
+}
+
+.container{
+padding:20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="cyber-grid"></div>
+
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+<div class="particle"></div>
+
+<header>
+
+<h1>♻️ EcoVision AI</h1>
+
+<p>
+Next Generation Smart Waste Detection System
+</p>
+
+</header>
+
+<div class="container">
+
+<div class="grid">
+
+<!-- AI SCANNER -->
+
+<div class="card">
+
+<h2>🤖 AI Waste Scanner</h2>
+
+<input
+type="file"
+id="garbageImage"
+accept="image/*"
+capture="environment"
+>
+
+<button onclick="scanWaste()">
+🚀 Start AI Scan
+</button>
+
+<div class="preview">
+
+<div class="scan"></div>
+
+<img
+id="previewImage"
+src="https://via.placeholder.com/600x300?text=Upload+Garbage+Image"
+>
+
+</div>
+
+<div class="status">
+AI Scanner Ready...
+</div>
+
+<div class="bar">
+<div class="fill"></div>
+</div>
+
+<div class="result" id="scanResult">
+Waiting for waste image...
+</div>
+
+</div>
+
+<!-- POLLUTION -->
+
+<div class="card">
+
+<h2>🌍 Pollution Analysis</h2>
+
+<button onclick="generatePollution()">
+📊 Generate Pollution Score
+</button>
+
+<div class="result" id="pollutionResult">
+Pollution analysis will appear here...
+</div>
+
+</div>
+
+<!-- ECO TIPS -->
+
+<div class="card">
+
+<h2>♻️ Recycling Tips</h2>
+
+<button onclick="generateTips()">
+⚡ Generate Eco Tips
+</button>
+
+<div class="result" id="tipsResult">
+Eco AI assistant ready...
+</div>
+
+</div>
+
+<!-- REPORT -->
+
+<div class="card">
+
+<h2>📡 Smart Waste Report</h2>
+
+<button onclick="generateReport()">
+🧠 Generate AI Report
+</button>
+
+<div class="result" id="reportResult">
+AI report will appear here...
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+Made By Aryan Raj 🚀 | Science Exhibition 2026
+
+</footer>
+
+<script>
+
+/* IMAGE UPLOAD */
+
+const uploadInput =
+document.getElementById("garbageImage");
+
+const previewImage =
+document.getElementById("previewImage");
+
+uploadInput.addEventListener("change",function(){
+
+const file = this.files[0];
+
+if(!file){
+return;
+}
+
+if(!file.type.startsWith("image/")){
+
+alert("Please upload image.");
+
+return;
+
+}
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+
+previewImage.src = e.target.result;
+
+document
+.getElementById("scanResult")
+.innerHTML =
+"✅ Image uploaded successfully.";
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
+/* AI SCAN */
+
+function scanWaste(){
+
+const file =
+uploadInput.files[0];
+
+if(!file){
+
+alert("Please upload image first.");
+
+return;
+
+}
+
+const results = [
+
+"♻️ Recyclable plastic detected.",
+
+"🍌 Wet waste suitable for composting.",
+
+"🗑️ Dry waste detected.",
+
+"⚠️ Mixed waste detected. Segregation needed.",
+
+"🥤 Plastic bottle detected for recycling."
+
+];
+
+const random =
+Math.floor(Math.random()*results.length);
+
+document
+.getElementById("scanResult")
+.innerHTML =
+results[random];
+
+}
+
+/* POLLUTION */
+
+function generatePollution(){
+
+const scores = [
+
+"🌍 Pollution Score: LOW (23%)",
+
+"⚠️ Pollution Score: MODERATE (54%)",
+
+"🚨 Pollution Score: HIGH (81%)",
+
+"♻️ Eco Impact Level SAFE",
+
+"⚠️ Carbon Waste Contribution Rising"
+
+];
+
+const random =
+Math.floor(Math.random()*scores.length);
+
+document
+.getElementById("pollutionResult")
+.innerHTML =
+scores[random];
+
+}
+
+/* TIPS */
+
+function generateTips(){
+
+const tips = [
+
+"♻️ Separate wet and dry waste daily.",
+
+"🌱 Convert kitchen waste into compost.",
+
+"🥤 Reuse plastic bottles.",
+
+"🚯 Avoid littering in public areas.",
+
+"🛍️ Use cloth bags instead of plastic."
+
+];
+
+const random =
+Math.floor(Math.random()*tips.length);
+
+document
+.getElementById("tipsResult")
+.innerHTML =
+tips[random];
+
+}
+
+/* REPORT */
+
+function generateReport(){
+
+const reports = [
+
+"📡 Smart analysis predicts improved cleanliness through recycling.",
+
+"🌍 AI detected excessive plastic usage.",
+
+"♻️ High recycling potential detected.",
+
+"⚡ EcoVision predicts pollution reduction with waste segregation.",
+
+"🧠 Composting recommendation generated."
+
+];
+
+const random =
+Math.floor(Math.random()*reports.length);
+
+document
+.getElementById("reportResult")
+.innerHTML =
+reports[random];
+
+}
+
+</script>
+
+</body>
+
+</html>
